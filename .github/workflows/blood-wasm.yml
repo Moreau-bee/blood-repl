@@ -102,8 +102,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
-          registry-url: https://registry.npmjs.org
-      - run: npm publish ./sigmasd-blood-wasm-*.tgz
+      # No `registry-url` above: it leaves an empty token that npm falls back to, and the refusal is then a 404.
+      # Only `verbose` says why npm didn't accept this workflow.
+      - run: npm publish --loglevel verbose ./sigmasd-blood-wasm-*.tgz
 
   failed:
     needs: [look, build, publish]
