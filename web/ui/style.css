@@ -313,6 +313,10 @@ footer {
   font-size: 14px;
   color: var(--quiet);
 }
+#release {
+  margin-left: auto;
+  color: inherit;
+}
 details[open] {
   flex-basis: 100%;
   order: 2;

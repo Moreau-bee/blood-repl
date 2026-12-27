@@ -466,6 +466,9 @@ for (const [name, text] of Object.entries(TRIES)) {
 
 $("version").textContent = __APP_VERSION__;
 $("blood").textContent = __BLOOD__;
+const release = $<HTMLAnchorElement>("release");
+release.textContent = `Blood ${__BLOOD__}`;
+release.href = `https://github.com/anomalyco/blood/releases/tag/v${__BLOOD__}`;
 // The same page with another link after `#` doesn't load again by itself.
 onhashchange = () => location.reload();
 repaint();
