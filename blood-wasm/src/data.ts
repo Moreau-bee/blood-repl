@@ -3,16 +3,16 @@
 import type { Data } from "./types.ts";
 
 /** The version of Blood in this package. */
-export const BLOOD = "0.0.24";
+export const BLOOD = "0.0.25";
 
 // Bundlers look for exactly `new URL("...", import.meta.url)` to find the files.
 export const data: Data = {
   wasm: {
-    size: 8934188,
+    size: 8937550,
     files: [new URL("../data/wasm.0.bin", import.meta.url).href],
   },
   std: {
-    size: 30084697,
+    size: 30084679,
     files: [
       new URL("../data/std.0.bin", import.meta.url).href,
       new URL("../data/std.1.bin", import.meta.url).href,
