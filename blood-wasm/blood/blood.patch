@@ -30,40 +30,31 @@ diff --git a/compiler/eval/interp.blood b/compiler/eval/interp.blood
 index add59ca..9a059be 100644
 --- a/compiler/eval/interp.blood
 +++ b/compiler/eval/interp.blood
-@@ -2563,6 +2563,12 @@ priv fn eval_run_traced_seeded(m: compiler.BirModule, index: Vec<Option<u32>>, e
+@@ -2563,6 +2563,14 @@ priv fn eval_run_traced_seeded(m: compiler.BirModule, index: Vec<Option<u32>>, e
      eval_run_loop(m, index, entry, args, mut h, o.hosts, mut cap, mut o.bc, mut o.clk, mut cov, mut deadline, fiber_seed)?
  }
  
-+/// Runs `m`'s entry as a program: thread ids and the runtime singletons answer.
-+pub fn run_program(m: compiler.BirModule, mut h: Heap, budget: Budget) -> Val fails { Trap, Gap } {
++/// Runs `m`'s entry as a program, which answers a `str`: thread ids and the runtime singletons answer.
++pub fn run_program(m: compiler.BirModule, mut h: Heap, budget: Budget) -> str fails { Trap, Gap } {
 +    let cap = TraceCapture {}
-+    eval_run_traced_seeded(m, eval_callees(m), m.entry, [], mut h, EvalRun { budget, target_os: .Some(compiler.target_os_tag(compiler.LlvmTarget.X86_64Linux)) }, mut cap, FIBER_SEED)?.value
++    let answer = eval_run_traced_seeded(m, eval_callees(m), m.entry, [], mut h, EvalRun { budget, target_os: .Some(compiler.target_os_tag(compiler.LlvmTarget.X86_64Linux)) }, mut cap, FIBER_SEED)?.value
++    // A longer one is a reference into the heap.
++    heap_str_to_owned(h, answer)?
 +}
 +
  /// A run on caller-kept `bc` and `clk` (whose const table outlives the run) and `deadline`.
  priv fn eval_run_deadline<C: EvalDeadline>(m: compiler.BirModule, index: Vec<Option<u32>>, entry: u32, args: Vec<Val>, mut h: Heap, hosts: MetaHostTable, mut cap: TraceCapture, mut bc: ByteCode, mut clk: EvalClock, mut deadline: C) -> EvalAnswer fails { Trap, Gap } {
      let cov = EdgeCoverage {}
 diff --git a/compiler/package.blood b/compiler/package.blood
-index 932545e..ff3fbc6 100644
 --- a/compiler/package.blood
 +++ b/compiler/package.blood
-@@ -8,7 +8,7 @@ Package {
+@@ -6,5 +6,5 @@
      name: "blood"
      trust: .Compiler
      caps: [.Net]
 -    deps: [Dep { name: "verify" }, Dep { name: "diff", caps: [] }, Dep { name: "binfmt", caps: [] }, Dep { name: "blood_core", caps: [] }]
 +    deps: [Dep { name: "verify" }, Dep { name: "diff", caps: [] }, Dep { name: "binfmt", caps: [] }, Dep { name: "blood_core", caps: [] }, Dep { name: "repl", caps: [] }]
-     batches: [
-         Batch { name: "bir", include: ["compiler/bir/*.blood"], exclude: ["compiler/bir/*_tests.blood"] }
-         Batch { name: "codegen", include: ["compiler/codegen/*.blood"], exclude: ["compiler/codegen/*_tests.blood"] }
-@@ -116,6 +116,7 @@ Package {
-         Batch { name: "diag-render", include: ["compiler/diag/*.blood"], exclude: ["compiler/*_tests.blood"] }
-         Batch { name: "lsp", include: ["compiler/lsp/*.blood"], exclude: ["compiler/*_tests.blood"] }
-         Batch { name: "drive", include: ["compiler/drive/*.blood"], exclude: ["compiler/drive/labels/*.blood", "compiler/*_tests.blood"] }
-+        Batch { name: "web", include: ["compiler/web/*.blood"], exclude: ["compiler/*_tests.blood"] }
-         Batch { name: "rewrite-tests", marks: [.Test, .Leaf], include: ["compiler/rewrite/*_tests.blood"] }
-         Batch { name: "find-tests", marks: [.Test, .Leaf], include: ["compiler/find/*_tests.blood"] }
-         Batch { name: "resolve-group-tests", marks: [.Test, .Leaf], include: ["compiler/resolve/resolve_fixture_tests.blood"] }
+ }
 diff --git a/pkg/terminal/draw.blood b/pkg/terminal/draw.blood
 index 679029d..bc5ca8e 100644
 --- a/pkg/terminal/draw.blood

@@ -27,5 +27,9 @@ test.runIf(existsSync(new URL("../data", import.meta.url)))(
     expect(blood.evaluate("half(7)")).toMatchObject({ kind: "failed", text: "requires_violation" });
     expect(blood.check(bad).ok).toBe(false);
     expect(blood.evaluate("half(8)").text).toBe("4");
+    // the interpreter keeps a longer text in another way than a short one
+    const long = "a longer text · ".repeat(9);
+    expect(blood.evaluate(`"${long}"`)).toMatchObject({ kind: "value", text: long });
+    expect(blood.evaluate(`std.sys.Stdio.write_out("${long}")?`).printed).toBe(long);
   },
 );

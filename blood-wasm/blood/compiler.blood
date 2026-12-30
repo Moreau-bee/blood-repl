@@ -295,7 +295,7 @@ priv fn query_in(mut l: Loaded, source: str, goal: Goal) -> Option<compiler.BirM
     let prod = blood.query.member_product(entry_id, .Link)
     let req = request(l)
     req.scope = .Roots([prod])
-    let cs = blood.query.QuerySession.check_resident(mut l.state, move owner, req) catch { _ => fail refuse("check fault") }
+    let cs = blood.query.QuerySession.check(move owner, req) catch { _ => fail refuse("check fault") }
     l.mark("check")
     let answer = linked(mut cs, sites, prod, goal is .Linked)
     l.mark("link")
@@ -362,12 +362,12 @@ priv fn linked(mut cs: blood.query.QuerySession, sites: blood.drive.ImportSites,
 pub fn answer(mut l: Loaded, source: str, max_steps: u64) -> str needs { std.sys.Fs, std.sys.Process } fails { Refusal, Trapped } {
     let m = compile(mut l, source)?
     let heap = blood.eval.heap_new()
-    let val = blood.eval.run_program(m, mut heap, blood.eval.Budget { max_steps, max_bytes: MAX_BYTES }) catch {
+    let said = blood.eval.run_program(m, mut heap, blood.eval.Budget { max_steps, max_bytes: MAX_BYTES }) catch {
         blood.eval.Gap { what } => fail Trapped { text: "the interpreter can't run this: $what" }
         blood.eval.Trap { kind, detail, .. } => fail Trapped { text: if detail == "" { compiler.trap_name(kind) } else { "${compiler.trap_name(kind)}: $detail" } }
     }
     l.mark("run")
-    match val { .Str { s, .. } => s.clone(), .Bits { bits } => "$bits", _ => "" }
+    said
 }
 
 
