@@ -284,7 +284,7 @@ priv fn is_live(args: Args) -> bool needs { std.sys.Stdio } {
 }
 
 priv fn session(args: Args, root: str, database: str) -> u8
-    needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock, std.sys.Env, std.sys.Tty, std.tasks.Tasks }
+    needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock, std.sys.Random, std.sys.Env, std.sys.Tty, std.tasks.Tasks }
     fails { std.sys.IoError, sql.Error }
 {
     let live = is_live(args)
@@ -315,7 +315,7 @@ priv fn session(args: Args, root: str, database: str) -> u8
 
 /// Runs a session with a scratch folder and the history database.
 priv fn start(args: Args) -> u8
-    needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock, std.sys.Env, std.sys.Tty, std.tasks.Tasks }
+    needs { std.sys.Fs, std.sys.Process, std.sys.Stdio, std.sys.Clock, std.sys.Random, std.sys.Env, std.sys.Tty, std.tasks.Tasks }
     fails { std.sys.IoError }
 {
     let cache = cache_dir()

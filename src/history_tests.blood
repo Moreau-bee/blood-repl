@@ -1,7 +1,7 @@
 namespace repl.tests
 
 test "history is searched fuzzily, best match last" {
-    provide { std.sys.Clock.Fixed, sql.sqlite.Memory } {
+    provide { std.sys.Clock.Fixed, std.sys.Random.Fixed, sql.sqlite.Memory } {
         repl.open_history()?
         repl.remember("let xs = 1", true, 3)?
         repl.remember("fn page_count() {}", true, 5)?
