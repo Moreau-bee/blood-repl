@@ -64,8 +64,9 @@ env.PATH = `${toolchain}:${env.PATH}`;
 
 // ---- the terminal version ----
 
-// The pin has anyone's `blood` use this version here, whatever their default is.
-run(root, `${homedir()}/.blood/bin/blood`, "toolchain", "use", version);
+// The pin has anyone's `blood` use this version here, whatever their default is. The new one sets it: an older default
+// may not know what package.blood says by now.
+run(root, "blood", "toolchain", "use", version);
 run(root, "blood", "pkg", "update");
 edit("README.md", /Both need Blood \d+\.\d+\.\d+/, `Both need Blood ${version}`);
 run(root, "blood", "check");
