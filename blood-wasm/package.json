@@ -1,6 +1,6 @@
 {
   "name": "@sigmasd/blood-wasm",
-  "version": "0.0.25",
+  "version": "0.0.28",
   "description": "The Blood compiler as WebAssembly: check and run Blood programs in a web page",
   "keywords": [
     "blood",
