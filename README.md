@@ -22,7 +22,7 @@ browser with Blood's own compiler as WebAssembly.
 
 ## Build
 
-Both need Blood 0.0.28. The terminal version:
+The terminal version needs Blood 0.0.30. The browser version still needs Blood 0.0.28 (its compiler patch has not yet been rebased). The terminal version:
 
 ```sh
 blood build repl.main -o blood-repl
